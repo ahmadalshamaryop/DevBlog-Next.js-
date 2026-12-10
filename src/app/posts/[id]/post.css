@@ -34,7 +34,18 @@
   font-size: var(--gutter);
   line-height: 1.65;
 }
+.posts-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
 
+.posts-meta-separator {
+  color: #a0a0a0;
+}
 @media (min-width: 640px) {
   .post-page {
     padding-top: 32px;

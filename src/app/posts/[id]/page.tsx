@@ -5,6 +5,8 @@ import { Suspense } from "react";
 import "./post.css";
 import Badge from "@/components/ui/badge/badge";
 import { getPost } from "../posts-api.service";
+import { PostWithAuthor } from "@/core/types/types";
+import { formatDate } from "@/core/utils/utils";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -12,11 +14,18 @@ type Props = {
 
 async function PostContent({ params }: Props) {
   const { id } = await params;
-  const post = await getPost(id);
+  const post: PostWithAuthor = await getPost(id);
 
   if (!post) {
     notFound();
   }
+
+  const initials = post.author.name
+    .split(" ")
+    .map((name) => name[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
 
   return (
     <div className="container container-narrow post-page">
@@ -36,6 +45,13 @@ async function PostContent({ params }: Props) {
 
       <Badge>{post.category}</Badge>
       <h1 className="post-title">{post.title}</h1>
+      <div className="posts-meta">
+        <div className="posts-avatar">{initials}</div>
+
+        <span>{post.author.name}</span>
+        <span className="posts-meta-separator">·</span>
+        <span>{formatDate(post.createdAt)}</span>
+      </div>
       <p className="post-body">{post.body}</p>
     </div>
   );
