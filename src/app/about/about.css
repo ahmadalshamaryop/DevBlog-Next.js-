@@ -1,3 +1,53 @@
-.headerColor {
-  color: aqua;
+.about-banner {
+  padding: 24px 28px 44px;
+  background: linear-gradient(100deg, #4f46e5, #9333ea);
+  color: white;
+}
+
+.about-banner h1 {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.about-banner p {
+  margin-top: 2px;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.about-card {
+  position: relative;
+  width: calc(100% - 2 * var(--gutter));
+  max-width: 724px;
+  margin: -20px auto 48px;
+  padding: 22px 32px 26px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.about-intro {
+  margin-bottom: 14px;
+  color: var(--text-soft);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+@media (max-width: 639px) {
+  .about-banner {
+    padding: 20px 16px 40px;
+  }
+
+  .about-banner h1 {
+    font-size: 30px;
+  }
+
+  .about-banner p {
+    font-size: 15px;
+  }
+
+  .about-card {
+    padding: 18px 18px 22px;
+  }
 }

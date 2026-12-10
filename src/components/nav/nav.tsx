@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import "./nav.css";
+import { Suspense } from "react";
 
-export default function Nav() {
+export function NavBar() {
   const pathname = usePathname();
 
   return (
@@ -31,5 +32,13 @@ export default function Nav() {
         </ul>
       </div>
     </header>
+  );
+}
+
+export default function Nav() {
+  return (
+    <Suspense fallback={<>Loading...</>}>
+      <NavBar />
+    </Suspense>
   );
 }

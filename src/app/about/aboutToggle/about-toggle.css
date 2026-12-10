@@ -1,0 +1,14 @@
+.about-toggle-btn {
+  height: 42px;
+  padding: 0 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.about-toggle-btn:hover {
+  background: #f4f4f5;
+}

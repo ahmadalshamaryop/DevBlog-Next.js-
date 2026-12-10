@@ -7,9 +7,15 @@ import Badge from "@/components/ui/badge/badge";
 import { getPost } from "../posts-api.service";
 import { PostWithAuthor } from "@/core/types/types";
 import { formatDate } from "@/core/utils/utils";
+import { Metadata } from "next";
 
 type Props = {
   params: Promise<{ id: string }>;
+};
+
+export const metadata: Metadata = {
+  title: "post  - devblog",
+  description: "post page of devblog.",
 };
 
 async function PostContent({ params }: Props) {

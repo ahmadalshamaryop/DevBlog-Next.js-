@@ -3,9 +3,14 @@ import "./posts.css";
 import PostFilters from "@/components/posts/postFilters/postFilters";
 import { Suspense } from "react";
 import PostCard from "@/components/posts/postCard/postCard";
-import { getAuthors, getCategories } from "@/core/apis/api";
 import type { PostsResponse } from "@/core/types/types";
 import { getPostsData } from "./posts-api.service";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "posts - devblog",
+  description: "posts page of devblog.",
+};
 
 type Props = {
   searchParams: Promise<{

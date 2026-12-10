@@ -1,0 +1,39 @@
+.about-details {
+  margin-top: 24px;
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.about-details h2 {
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.about-authors {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.about-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.about-author-name {
+  font-weight: 600;
+}
+
+.about-author-role {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (min-width: 640px) {
+  .about-authors {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
