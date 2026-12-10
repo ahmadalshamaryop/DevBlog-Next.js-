@@ -1,0 +1,30 @@
+.posts-page {
+  padding-top: 28px;
+  padding-bottom: 56px;
+}
+
+.posts-title {
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.posts-filters {
+  margin: 16px 0 20px;
+}
+
+.posts-empty {
+  padding: 48px 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (max-width: 639px) {
+  .posts-page {
+    padding-top: 20px;
+    padding-bottom: 40px;
+  }
+
+  .posts-title {
+    font-size: 28px;
+  }
+}

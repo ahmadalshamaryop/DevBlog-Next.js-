@@ -19,7 +19,7 @@ export default function Select({
     <div className={value ? "select active" : "select"}>
       <select
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={(event) => onChange(event.target.value)}
         aria-label={label}
       >
         <option value="">{placeholder}</option>
