@@ -56,13 +56,13 @@ select {
 
 .container {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--gutter);
 }
 
 .container-narrow {
-  max-width: 808px;
+  max-width: 1200px;
 }
 
 @media (min-width: 640px) {

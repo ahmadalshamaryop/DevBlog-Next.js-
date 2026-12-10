@@ -1,0 +1,51 @@
+.post-page {
+  padding-top: 20px;
+  padding-bottom: 50px;
+}
+
+.post-back {
+  color: var(--purple);
+  font-size: 14px;
+}
+
+.post-cover {
+  position: relative;
+  aspect-ratio: 16 / 7;
+  margin: 14px 0 16px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--border);
+}
+
+.post-cover img {
+  object-fit: cover;
+}
+
+.post-title {
+  margin: 8px 0 14px;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.post-body {
+  margin-top: 20px;
+  color: var(--text-soft);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+@media (min-width: 640px) {
+  .post-page {
+    padding-top: 32px;
+    padding-bottom: 72px;
+  }
+
+  .post-title {
+    font-size: 36px;
+  }
+
+  .post-body {
+    font-size: 17px;
+  }
+}

@@ -1,0 +1,33 @@
+import Badge from "@/components/ui/badge/badge";
+import { PostWithAuthor } from "@/core/types/types";
+import { formatDate } from "@/core/utils/utils";
+import "./postCard.css";
+
+export default function PostCard({ post }: { post: PostWithAuthor }) {
+  const initials = post.author.name
+    .split(" ")
+    .map((name) => name[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+
+  return (
+    <div className="posts-card">
+      <div className="posts-card-cover"></div>
+
+      <div className="posts-card-content">
+        <Badge>{post.category}</Badge>
+
+        <h2>{post.title}</h2>
+
+        <div className="posts-meta">
+          <div className="posts-avatar">{initials}</div>
+
+          <span>{post.author.name}</span>
+          <span className="posts-meta-separator">·</span>
+          <span>{formatDate(post.createdAt)}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
