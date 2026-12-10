@@ -1,9 +1,7 @@
 import { getAuthors, getCategories } from "@/core/apis/api";
 
 export async function getPostsData(query: URLSearchParams) {
-  Object.entries(query).forEach(([key, value]) => {
-    if (value) query.set(key, value);
-  });
+ 
 
   const [postsResponse, authors, categories] = await Promise.all([
     fetch(

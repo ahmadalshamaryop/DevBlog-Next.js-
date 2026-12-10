@@ -35,7 +35,9 @@ async function PostsContent({ searchParams }: Props) {
     page: firstValue(params.page) || "1",
   };
 
-  const query = new URLSearchParams();
+  const query = new URLSearchParams(
+    Object.entries(filters).filter(([, value]) => value),
+  );
 
   const data = await getPostsData(query);
   const authors = data.authors;

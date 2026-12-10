@@ -4,51 +4,60 @@ import type { PostsResponse, PostWithAuthor } from "@/core/types/types";
 
 const POSTS_PER_PAGE = 6;
 
+const authorsById = new Map(authors.map((author) => [author.id, author]));
+
+//dont ask me about it
 export async function GET(request: NextRequest) {
-  const searchParams = request.nextUrl.searchParams;
+  try {
+    const searchParams = request.nextUrl.searchParams;
 
-  const q = (searchParams.get("q") || "").trim().toLowerCase();
-  const category = searchParams.get("category") || "";
-  const authorId = Number(searchParams.get("author"));
-  const requestedPage = Number(searchParams.get("page")) || 1;
+    const q = (searchParams.get("q") ?? "").trim().toLowerCase();
+    const category = searchParams.get("category") ?? "";
 
-  const filtered = posts.filter((post) => {
-    if (q && !post.title.toLowerCase().includes(q)) return false;
+    const authorParam = searchParams.get("author");
+    const parsedAuthor = authorParam ? Number(authorParam) : NaN;
+    const authorId = Number.isInteger(parsedAuthor) ? parsedAuthor : undefined;
 
-    if (category && post.category !== category) return false;
+    const parsedPage = Number.parseInt(searchParams.get("page") ?? "", 10);
+    const requestedPage = Number.isNaN(parsedPage) ? 1 : parsedPage;
 
-    if (authorId && post.authorId !== authorId) return false;
+    const filtered = posts.filter((post) => {
+      if (q && !post.title.toLowerCase().includes(q)) return false;
+      if (category && post.category !== category) return false;
+      if (authorId !== undefined && post.authorId !== authorId) return false;
+      return true;
+    });
 
-    return true;
-  });
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / POSTS_PER_PAGE));
+    const page = Math.min(Math.max(requestedPage, 1), totalPages);
 
-  const total = filtered.length;
-  const totalPages = Math.max(1, Math.ceil(total / POSTS_PER_PAGE));
+    const start = (page - 1) * POSTS_PER_PAGE;
+    const pagePosts = filtered.slice(start, start + POSTS_PER_PAGE);
 
-  const page = Math.min(Math.max(Math.floor(requestedPage), 1), totalPages);
-
-  const start = (page - 1) * POSTS_PER_PAGE;
-  const pagePosts = filtered.slice(start, start + POSTS_PER_PAGE);
-
-  const postsWithAuthors: PostWithAuthor[] = pagePosts.map((post) => {
-    const author = authors.find((item) => item.id === post.authorId);
-
-    if (!author) {
-      throw new Error(`Missing author ${post.authorId} for post ${post.id}`);
+    const postsWithAuthors: PostWithAuthor[] = [];
+    for (const post of pagePosts) {
+      const author = authorsById.get(post.authorId);
+      if (!author) {
+        console.error(`Missing author ${post.authorId} for post ${post.id}`);
+        continue;
+      }
+      postsWithAuthors.push({ ...post, author });
     }
 
-    return {
-      ...post,
-      author,
+    const data: PostsResponse = {
+      posts: postsWithAuthors,
+      page,
+      totalPages,
+      total,
     };
-  });
 
-  const data: PostsResponse = {
-    posts: postsWithAuthors,
-    page,
-    totalPages,
-    total,
-  };
-
-  return NextResponse.json(data);
+    return NextResponse.json(data);
+  } catch (error) {
+    console.error("GET /api/posts failed:", error);
+    return NextResponse.json(
+      { error: "Internal server error" },
+      { status: 500 },
+    );
+  }
 }

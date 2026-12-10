@@ -4,6 +4,7 @@ import { PostWithAuthor } from "@/core/types/types";
 import { formatDate } from "@/core/utils/utils";
 import "./postCard.css";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 export default function PostCard({ post }: { post: PostWithAuthor }) {
   const router = useRouter();
@@ -21,7 +22,15 @@ export default function PostCard({ post }: { post: PostWithAuthor }) {
 
   return (
     <div onClick={navigateToDetails} className="posts-card">
-      <div className="posts-card-cover"></div>
+      <div className="posts-card-cover">
+        <Image
+          src={post.coverImage}
+          alt={post.title}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="posts-card-image"
+        />
+      </div>
 
       <div className="posts-card-content">
         <Badge>{post.category}</Badge>
