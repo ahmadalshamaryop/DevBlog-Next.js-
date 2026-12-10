@@ -18,7 +18,7 @@
 
 .primary {
   background-color: #2563eb;
-  color: white;
+  color: var(--white);
 }
 
 .primary:hover:not(:disabled) {
@@ -36,7 +36,7 @@
 
 .danger {
   background-color: #dc2626;
-  color: white;
+  color: var(--white);
 }
 
 .danger:hover:not(:disabled) {
@@ -49,13 +49,13 @@
 }
 
 .medium {
-  padding: 9px 16px;
+  padding: 9px var(--gutter);
   font-size: 14px;
 }
 
 .large {
   padding: 12px 20px;
-  font-size: 16px;
+  font-size: var(--gutter);
 }
 
 .button:disabled {

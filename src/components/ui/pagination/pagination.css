@@ -41,7 +41,7 @@
 .pagination-btn.current {
   background: var(--purple);
   border-color: var(--purple);
-  color: white;
+  color: var(--white);
   font-weight: 700;
 }
 

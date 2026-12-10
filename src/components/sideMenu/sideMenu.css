@@ -21,13 +21,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px;
+  padding: var(--gutter);
   min-height: 56px;
 }
 
 .sidebar-title {
   font-weight: 600;
-  font-size: 16px;
+  font-size: var(--gutter);
 }
 
 .sidebar-toggle {
@@ -43,8 +43,6 @@
 .sidebar-toggle:hover {
   background-color: #e5e7eb;
 }
-
-/* Navigation */
 
 .sidebar-nav {
   display: flex;

@@ -9,7 +9,7 @@
 }
 
 .posts-filters {
-  margin: 16px 0 20px;
+  margin: var(--gutter) 0 20px;
 }
 
 .posts-empty {
@@ -23,7 +23,7 @@
   grid-template-rows: repeat(2, 1fr);
   grid-template-columns: repeat(3, 1fr);
 
-  gap: 16px;
+  gap: var(--gutter);
 }
 
 @media (max-width: 830px) {

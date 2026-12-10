@@ -17,8 +17,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <Nav />
-        <main>{children}</main>
-        <Footer />
+        <main>{children}</main> <Footer />
       </body>
     </html>
   );

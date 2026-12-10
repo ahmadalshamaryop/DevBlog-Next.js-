@@ -11,7 +11,7 @@
 .post-cover {
   position: relative;
   aspect-ratio: 16 / 7;
-  margin: 14px 0 16px;
+  margin: 14px 0 var(--gutter);
   overflow: hidden;
   border-radius: 12px;
   background: var(--border);
@@ -31,7 +31,7 @@
 .post-body {
   margin-top: 20px;
   color: var(--text-soft);
-  font-size: 16px;
+  font-size: var(--gutter);
   line-height: 1.65;
 }
 

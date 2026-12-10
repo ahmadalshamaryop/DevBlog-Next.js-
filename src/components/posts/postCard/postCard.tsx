@@ -1,9 +1,13 @@
+"use client";
 import Badge from "@/components/ui/badge/badge";
 import { PostWithAuthor } from "@/core/types/types";
 import { formatDate } from "@/core/utils/utils";
 import "./postCard.css";
+import { useRouter } from "next/navigation";
 
 export default function PostCard({ post }: { post: PostWithAuthor }) {
+  const router = useRouter();
+
   const initials = post.author.name
     .split(" ")
     .map((name) => name[0])
@@ -11,8 +15,12 @@ export default function PostCard({ post }: { post: PostWithAuthor }) {
     .join("")
     .toUpperCase();
 
+  function navigateToDetails() {
+    router.push(`/posts/${post.id}`);
+  }
+
   return (
-    <div className="posts-card">
+    <div onClick={navigateToDetails} className="posts-card">
       <div className="posts-card-cover"></div>
 
       <div className="posts-card-content">

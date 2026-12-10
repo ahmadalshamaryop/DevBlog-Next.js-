@@ -1,15 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import "./post.css";
 import Badge from "@/components/ui/badge/badge";
-import { getPost } from "@/core/apis/api";
+import { getPost } from "../posts-api.service";
 
-export default async function PostPage({
-  params,
-}: {
+type Props = {
   params: Promise<{ id: string }>;
-}) {
+};
+
+async function PostContent({ params }: Props) {
   const { id } = await params;
   const post = await getPost(id);
 
@@ -35,8 +36,15 @@ export default async function PostPage({
 
       <Badge>{post.category}</Badge>
       <h1 className="post-title">{post.title}</h1>
-      {/* <PostMeta author={post.author} date={post.createdAt} big by /> */}
       <p className="post-body">{post.body}</p>
     </div>
+  );
+}
+
+export default function PostPage({ params }: Props) {
+  return (
+    <Suspense fallback={<p>Loading post...</p>}>
+      <PostContent params={params} />
+    </Suspense>
   );
 }

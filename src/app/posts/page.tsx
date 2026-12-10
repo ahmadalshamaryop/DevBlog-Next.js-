@@ -1,11 +1,11 @@
 import Pagination from "@/components/ui/pagination/pagination";
-import { getPosts, getAuthors, getCategories } from "@/core/apis/api";
 import "./posts.css";
 import PostFilters from "@/components/posts/postFilters/postFilters";
 import { Suspense } from "react";
-import Badge from "@/components/ui/badge/badge";
-import { formatDate } from "@/core/utils/utils";
 import PostCard from "@/components/posts/postCard/postCard";
+import { getAuthors, getCategories } from "@/core/apis/api";
+import type { PostsResponse } from "@/core/types/types";
+import { getPostsData } from "./posts-api.service";
 
 type Props = {
   searchParams: Promise<{
@@ -22,6 +22,7 @@ function firstValue(value?: string | string[]) {
 
 async function PostsContent({ searchParams }: Props) {
   const params = await searchParams;
+
   const filters = {
     q: firstValue(params.q),
     category: firstValue(params.category),
@@ -30,15 +31,11 @@ async function PostsContent({ searchParams }: Props) {
   };
 
   const query = new URLSearchParams();
-  Object.entries(filters).forEach(([key, value]) => {
-    if (value) query.set(key, value);
-  });
 
-  const [data, authors, categories] = await Promise.all([
-    getPosts(query),
-    getAuthors(),
-    getCategories(),
-  ]);
+  const data = await getPostsData(query);
+  const authors = data.authors;
+  const categories = data.categories;
+  const postsData: PostsResponse = data.data;
 
   return (
     <div className="container posts-page">
@@ -48,19 +45,20 @@ async function PostsContent({ searchParams }: Props) {
         <PostFilters categories={categories} authors={authors} />
       </div>
 
-      {data.posts.length === 0 ? (
+      {postsData.posts.length === 0 ? (
         <p className="posts-empty">No posts found.</p>
       ) : (
         <>
           <div className="posts-list">
-            {data.posts.map((post) => (
+            {postsData.posts.map((post) => (
               <PostCard key={post.id} post={post} />
             ))}
           </div>
+
           <Pagination
-            page={data.page}
-            totalPages={data.totalPages}
-            total={data.total}
+            page={postsData.page}
+            totalPages={postsData.totalPages}
+            total={postsData.total}
           />
         </>
       )}
