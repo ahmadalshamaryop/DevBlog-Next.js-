@@ -12,7 +12,7 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: linear-gradient(110deg, #ff9b16, #f0443e);
+  background: linear-gradient(110deg, var(--purple), var(--purple-dark));
 }
 
 .posts-card-image {
@@ -28,7 +28,7 @@
   font-size: 14px;
   font-weight: 700;
   line-height: 1.3;
-  color: #252525;
+  color: var(--text);
 }
 
 .posts-card .posts-meta {
@@ -50,7 +50,7 @@
   flex-shrink: 0;
 
   border-radius: 50%;
-  background-color: #20b6d9;
+  background-color: var(--purple);
   color: var(--white);
 
   font-size: 10px;
@@ -58,7 +58,7 @@
 }
 
 .posts-meta-separator {
-  color: #a0a0a0;
+  color: var(--muted);
 }
 
 .posts-card:hover {

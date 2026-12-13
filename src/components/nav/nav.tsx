@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import "./nav.css";
 import { Suspense } from "react";
+import RadioButton from "../ui/radioButton/radioButton";
 
 export function NavBar() {
   const pathname = usePathname();
@@ -15,6 +16,7 @@ export function NavBar() {
           dev<span>blog</span>
         </Link>
 
+        <RadioButton />
         <ul className="nav-links">
           <Link
             href="/posts"

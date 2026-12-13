@@ -1,6 +1,6 @@
 .nav {
-  background: var(--white);
   border-bottom: 1px solid var(--border);
+  background: var(--white);
 }
 
 .nav-inner {
@@ -30,7 +30,12 @@
   padding: 8px 14px;
   border-radius: 8px;
   font-size: 15px;
-  color: var(--text-soft);
+  color: var(--muted);
+}
+
+.nav-link:hover {
+  color: var(--purple);
+  background: var(--purple-light);
 }
 
 .nav-link.active {

@@ -9,7 +9,7 @@
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--white);
-  color: var(--text);
+  color: var(--muted);
   font-size: 15px;
   appearance: none;
   cursor: pointer;
@@ -24,7 +24,7 @@
   position: absolute;
   top: 50%;
   right: 14px;
-  border-top: 4px solid var(--text);
+  border-top: 4px solid var(--muted);
   border-left: 3px solid transparent;
   border-right: 3px solid transparent;
   transform: translateY(-50%);

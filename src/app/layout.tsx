@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
+
 import Footer from "@/components/footer/footer";
 import Nav from "@/components/nav/nav";
+import { ThemeProvider } from "./context/themeContext";
 
 export const metadata: Metadata = {
   title: "devblog",
@@ -16,8 +18,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <Nav />
-        <main>{children}</main> <Footer />
+        <ThemeProvider>
+          <Nav />
+          <main>{children}</main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );
