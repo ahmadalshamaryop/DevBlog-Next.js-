@@ -1,15 +1,15 @@
 "use client";
 import Badge from "@/components/ui/badge/badge";
-import { PostWithAuthor } from "@/core/types/types";
 import { formatDate } from "@/core/utils/utils";
 import "./postCard.css";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import { PostI } from "@/core/interfaces/post.interface";
 
-export default function PostCard({ post }: { post: PostWithAuthor }) {
+export default function PostCard({ post }: { post: PostI }) {
   const router = useRouter();
 
-  const initials = post.author.name
+  const initials = post.author?.name
     .split(" ")
     .map((name) => name[0])
     .slice(0, 2)
@@ -24,7 +24,7 @@ export default function PostCard({ post }: { post: PostWithAuthor }) {
     <div onClick={navigateToDetails} className="posts-card">
       <div className="posts-card-cover">
         <Image
-          src={post.coverImage}
+          src={post.cover_image}
           alt={post.title}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -40,9 +40,9 @@ export default function PostCard({ post }: { post: PostWithAuthor }) {
         <div className="posts-meta">
           <div className="posts-avatar">{initials}</div>
 
-          <span>{post.author.name}</span>
+          <span>{post.author?.name || "Unknown Author"}</span>
           <span className="posts-meta-separator">·</span>
-          <span>{formatDate(post.createdAt)}</span>
+          {/* <span>{formatDate(post.)}</span> */}
         </div>
       </div>
     </div>

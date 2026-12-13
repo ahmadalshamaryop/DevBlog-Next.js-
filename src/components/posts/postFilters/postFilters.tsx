@@ -5,9 +5,10 @@ import "./postFilters.css";
 import SearchInput from "@/components/ui/searchInput/searchInput";
 import Select from "@/components/ui/select/select";
 import { Category, Author } from "@/core/utils/mock-data";
+import { CategoryI } from "@/core/interfaces/category.interface";
 
 type Props = {
-  categories: Category[];
+  categories: CategoryI[];
   authors: Author[];
 };
 
@@ -41,8 +42,8 @@ export default function PostFilters({ categories, authors }: Props) {
           placeholder="All categories"
           value={category}
           options={categories.map((category) => ({
-            value: category,
-            label: category,
+            value: category.name,
+            label: category.name,
           }))}
           onChange={(value) => updateUrl("category", value)}
         />

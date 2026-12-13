@@ -5,9 +5,9 @@ import { Suspense } from "react";
 import "./post.css";
 import Badge from "@/components/ui/badge/badge";
 import { getPost } from "../posts-api.service";
-import { PostWithAuthor } from "@/core/types/types";
 import { formatDate } from "@/core/utils/utils";
 import { Metadata } from "next";
+import { PostI } from "@/core/interfaces/post.interface";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -20,13 +20,13 @@ export const metadata: Metadata = {
 
 async function PostContent({ params }: Props) {
   const { id } = await params;
-  const post: PostWithAuthor = await getPost(id);
+  const post: PostI = await getPost(id);
 
   if (!post) {
     notFound();
   }
 
-  const initials = post.author.name
+  const initials = post.author?.name
     .split(" ")
     .map((name) => name[0])
     .slice(0, 2)
@@ -41,11 +41,10 @@ async function PostContent({ params }: Props) {
 
       <div className="post-cover">
         <Image
-          src={post.coverImage}
+          src={post.cover_image}
           alt={post.title}
           fill
           sizes="(min-width: 800px) 760px, 100vw"
-          priority
         />
       </div>
 
@@ -54,9 +53,9 @@ async function PostContent({ params }: Props) {
       <div className="posts-meta">
         <div className="posts-avatar">{initials}</div>
 
-        <span>{post.author.name}</span>
+        <span>{post.author?.name || "Unknown Author"}</span>
         <span className="posts-meta-separator">·</span>
-        <span>{formatDate(post.createdAt)}</span>
+        {/* <span>{formatDate(post.createdAt)}</span> */}
       </div>
       <p className="post-body">{post.body}</p>
     </div>

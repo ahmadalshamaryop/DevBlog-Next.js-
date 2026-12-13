@@ -1,3 +1,21 @@
+.posts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.posts-header .posts-title {
+  margin: 0;
+}
+
+@media (max-width: 550px) {
+  .posts-header {
+    align-items: flex-start;
+  }
+}
+
 .posts-page {
   padding-top: 15px;
   padding-bottom: 20px;

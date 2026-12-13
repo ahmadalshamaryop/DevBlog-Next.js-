@@ -6,26 +6,36 @@ import "./pagination.css";
 
 type Props = {
   page: number;
+  pageSize: number;
   totalPages: number;
   total: number;
 };
 
-export default function Pagination({ page, totalPages, total }: Props) {
+export default function Pagination({
+  page,
+  pageSize,
+  totalPages,
+  total,
+}: Props) {
   const searchParams = useSearchParams();
 
   function getHref(newPage: number) {
     const params = new URLSearchParams(searchParams.toString());
+
     if (newPage > 1) {
       params.set("page", String(newPage));
     } else {
       params.delete("page");
     }
+
     const query = params.toString();
+
     return query ? `/posts?${query}` : "/posts";
   }
 
-  const start = (page - 1) * 6 + 1;
-  const end = Math.min(page * 6, total);
+  const start = (page - 1) * pageSize + 1;
+  const end = Math.min(page * pageSize, total);
+
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   return (
