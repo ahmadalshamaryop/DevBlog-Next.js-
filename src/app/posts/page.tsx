@@ -11,6 +11,9 @@ import type {
 import { getPostsData } from "./posts-api.service";
 import { Metadata } from "next";
 import { UserI } from "@/core/interfaces/user.interface";
+import CreatePostDialog from "@/components/posts/createPost/createPostDialog";
+import { Role } from "@/core/enums/user.enm";
+import { getCurrentUserRole } from "../users/users-apis.service";
 
 export const metadata: Metadata = {
   title: "posts - devblog",
@@ -31,6 +34,8 @@ function firstValue(value?: string | string[]) {
 }
 
 async function PostsContent({ searchParams }: Props) {
+  const isAdmin = (await getCurrentUserRole()) === Role.ADMIN;
+
   const params = await searchParams;
 
   const filters = {
@@ -56,11 +61,7 @@ async function PostsContent({ searchParams }: Props) {
     <div className="container posts-page">
       <div className="posts-header">
         <h1 className="posts-title">Posts</h1>
-
-        {/* <CreatePostDialog
-          authors={authors.authors}
-          categories={categories.categories}
-        /> */}
+        {isAdmin && <CreatePostDialog users={users} categories={categories} />}
       </div>
 
       <div className="posts-filters">

@@ -16,7 +16,7 @@ export type UsersResponse = UserI[];
 export interface PostCreate {
   title: string;
   category: string;
-  author_id: number;
+  user_id: number;
   cover_image: string;
   body: string;
 }

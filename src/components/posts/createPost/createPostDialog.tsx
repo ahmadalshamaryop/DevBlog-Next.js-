@@ -6,27 +6,22 @@ import type { PostCreate } from "@/core/types/types";
 import { createPost } from "@/app/posts/posts-api.service";
 import "./createPostDialog.css";
 import { CategoryI } from "@/core/interfaces/category.interface";
-
-interface Author {
-  id: number;
-  name: string;
-  role: string;
-}
+import { UserI } from "@/core/interfaces/user.interface";
 
 interface Props {
-  authors: Author[];
+  users: UserI[] | undefined;
   categories: CategoryI[];
 }
 
 const initialForm: PostCreate = {
   title: "",
   category: "",
-  author_id: 0,
+  user_id: 0,
   cover_image: "",
   body: "",
 };
 
-export default function CreatePostDialog({ authors, categories }: Props) {
+export default function CreatePostDialog({ users, categories }: Props) {
   const router = useRouter();
 
   const [isOpen, setIsOpen] = useState(false);
@@ -43,7 +38,7 @@ export default function CreatePostDialog({ authors, categories }: Props) {
 
     setFormData((prev) => ({
       ...prev,
-      [name]: name === "author_id" ? Number(value) : value,
+      [name]: name === "user_id" ? Number(value) : value,
     }));
   }
 
@@ -145,19 +140,19 @@ export default function CreatePostDialog({ authors, categories }: Props) {
                   </div>
 
                   <div className="form-group">
-                    <label htmlFor="author_id">Author</label>
+                    <label htmlFor="user_id">User</label>
                     <select
-                      id="author_id"
-                      name="author_id"
-                      value={formData.author_id || ""}
+                      id="user_id"
+                      name="user_id"
+                      value={formData.user_id || ""}
                       onChange={handleChange}
                       required
                     >
-                      <option value="">Select author</option>
+                      <option value="">Select user</option>
 
-                      {authors.map((author) => (
-                        <option key={author.id} value={author.id}>
-                          {author.name}
+                      {users!.map((user) => (
+                        <option key={user.id} value={user.id}>
+                          {user.name}
                         </option>
                       ))}
                     </select>

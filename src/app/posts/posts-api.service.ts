@@ -8,31 +8,40 @@ import { getUsers } from "../users/users-apis.service";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
-export async function getPostsData(query: URLSearchParams) {
-  const [postsResponse, categoriesResponse] = await Promise.all([
-    fetch(`${BASE_URL}/posts?${query.toString()}`),
-    fetch(`${BASE_URL}/categories`),
-  ]);
-  const { users, error, status: usersStatus } = await getUsers();
+async function fetchJson<T>(url: string, errorMessage: string): Promise<T> {
+  const response = await fetch(url);
 
-  if (!postsResponse.ok) {
-    throw new Error("Failed to fetch posts");
+  if (!response.ok) {
+    throw new Error(errorMessage);
   }
 
-  if (error && usersStatus !== 403) {
+  return response.json();
+}
+
+export async function getPostsData(query: URLSearchParams) {
+  const [posts, categories, usersResult] = await Promise.all([
+    fetchJson<PostsResponse>(
+      `${BASE_URL}/posts?${query.toString()}`,
+      "Failed to fetch posts",
+    ),
+    fetchJson<CategoriesResponse>(
+      `${BASE_URL}/categories`,
+      "Failed to fetch categories",
+    ),
+    getUsers(2),
+  ]);
+
+  const { users, error, status } = usersResult;
+
+  if (error && status !== 403) {
     throw new Error("Failed to fetch users");
   }
 
-  if (!categoriesResponse.ok) {
-    throw new Error("Failed to fetch categories");
-  }
-
-  const [posts, categories] = await Promise.all([
-    postsResponse.json() as Promise<PostsResponse>,
-    categoriesResponse.json() as Promise<CategoriesResponse>,
-  ]);
-
-  return { posts, users: usersStatus === 403 ? undefined : users, categories };
+  return {
+    posts,
+    categories,
+    users: status === 403 ? undefined : users,
+  };
 }
 
 export async function getPost(id: string): Promise<PostI> {

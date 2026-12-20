@@ -23,7 +23,9 @@ async function request(path: string, method = "GET") {
       headers: { Authorization: `Bearer ${token}` },
     });
   } catch {
-    return { error: "Unable to reach the users service." } satisfies RequestResult;
+    return {
+      error: "Unable to reach the users service.",
+    } satisfies RequestResult;
   }
 
   if (response.status === 401) redirect("/login?next=%2Fusers");
@@ -46,12 +48,21 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-export async function getUsers(): Promise<{
+export async function getUsers(role?: number): Promise<{
   users?: UserI[];
   error?: string;
   status?: number;
 }> {
-  const { data, error, status } = await request("/users/");
+  let url = "";
+
+  if (role) {
+    url = `/users?role=${2}`;
+  } else {
+    url = `/users/`;
+  }
+
+  const { data, error, status } = await request(url);
+
   return {
     users: Array.isArray(data) ? (data as UserI[]) : undefined,
     error,
