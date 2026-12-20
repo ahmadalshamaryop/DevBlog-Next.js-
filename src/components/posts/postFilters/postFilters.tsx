@@ -5,18 +5,20 @@ import "./postFilters.css";
 import SearchInput from "@/components/ui/searchInput/searchInput";
 import Select from "@/components/ui/select/select";
 import { CategoryI } from "@/core/interfaces/category.interface";
+import { UserI } from "@/core/interfaces/user.interface";
 
 type Props = {
   categories: CategoryI[];
+  users: UserI[] | undefined;
 };
 
-export default function PostFilters({ categories }: Props) {
+export default function PostFilters({ categories, users }: Props) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
   const q = searchParams.get("q") || "";
   const category = searchParams.get("category") || "";
-  const author = searchParams.get("author") || "";
+  const user = searchParams.get("user") || "";
 
   function updateUrl(name: string, value: string) {
     const params = new URLSearchParams(searchParams.toString());
@@ -47,18 +49,18 @@ export default function PostFilters({ categories }: Props) {
         />
       </div>
       <div className="post-filters-select">
-        {/* <Select
-          label="Filter by author"
-          placeholder="All authors"
-          value={author}
-          options={authors.map((author) => ({
-            value: String(author.id),
-            label: author.name,
+        <Select
+          label="Filter by user"
+          placeholder="All users"
+          value={user}
+          options={users!.map((user) => ({
+            value: String(user.id),
+            label: user.name,
           }))}
-          onChange={(value) => updateUrl("author", value)}
-        /> */}
+          onChange={(value) => updateUrl("user", value)}
+        />
       </div>
-      {(q || category || author) && (
+      {(q || category || user) && (
         <button
           className="post-filters-clear"
           onClick={() => router.push("/posts")}

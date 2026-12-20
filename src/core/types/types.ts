@@ -11,9 +11,7 @@ export type PostsResponse = {
 
 export type CategoriesResponse = CategoryI[];
 
-export type UsersResponse = {
-  users: UserI[];
-};
+export type UsersResponse = UserI[];
 
 export interface PostCreate {
   title: string;

@@ -3,9 +3,14 @@ import "./posts.css";
 import PostFilters from "@/components/posts/postFilters/postFilters";
 import { Suspense } from "react";
 import PostCard from "@/components/posts/postCard/postCard";
-import type { CategoriesResponse, PostsResponse } from "@/core/types/types";
+import type {
+  CategoriesResponse,
+  PostsResponse,
+  UsersResponse,
+} from "@/core/types/types";
 import { getPostsData } from "./posts-api.service";
 import { Metadata } from "next";
+import { UserI } from "@/core/interfaces/user.interface";
 
 export const metadata: Metadata = {
   title: "posts - devblog",
@@ -43,6 +48,7 @@ async function PostsContent({ searchParams }: Props) {
 
   const categories: CategoriesResponse = data.categories;
   const postsData: PostsResponse = data.posts;
+  const users: UserI[] | undefined = data.users;
 
   const totalPages = Math.ceil(postsData.total / postsData.page_size);
 
@@ -58,7 +64,7 @@ async function PostsContent({ searchParams }: Props) {
       </div>
 
       <div className="posts-filters">
-        <PostFilters categories={categories} />
+        <PostFilters categories={categories} users={users || undefined} />
       </div>
 
       {postsData.items.length === 0 ? (
