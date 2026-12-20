@@ -48,18 +48,20 @@ export default function PostFilters({ categories, users }: Props) {
           onChange={(value) => updateUrl("category", value)}
         />
       </div>
-      <div className="post-filters-select">
-        <Select
-          label="Filter by user"
-          placeholder="All users"
-          value={user}
-          options={users!.map((user) => ({
-            value: String(user.id),
-            label: user.name,
-          }))}
-          onChange={(value) => updateUrl("user", value)}
-        />
-      </div>
+      {users && (
+        <div className="post-filters-select">
+          <Select
+            label="Filter by user"
+            placeholder="All users"
+            value={user}
+            options={users.map((user) => ({
+              value: String(user.id),
+              label: user.name,
+            }))}
+            onChange={(value) => updateUrl("user", value)}
+          />
+        </div>
+      )}
       {(q || category || user) && (
         <button
           className="post-filters-clear"

@@ -6,7 +6,13 @@ import RadioButton from "../ui/radioButton/radioButton";
 import "./nav.css";
 import { logout } from "@/app/(auth)/auth-apis.service";
 
-export default function NavBar({ loggedIn }: { loggedIn: boolean }) {
+export default function NavBar({
+  loggedIn,
+  isAdmin,
+}: {
+  loggedIn: boolean;
+  isAdmin: boolean;
+}) {
   const pathname = usePathname();
   const router = useRouter();
 
@@ -36,11 +42,13 @@ export default function NavBar({ loggedIn }: { loggedIn: boolean }) {
                   Posts
                 </Link>
               </li>
-              <li>
-                <Link href="/users" className={linkClass("/users")}>
-                  Users
-                </Link>
-              </li>
+              {isAdmin && (
+                <li>
+                  <Link href="/users" className={linkClass("/users")}>
+                    Users
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link href="/about" className={linkClass("/about")}>
                   About

@@ -1,4 +1,14 @@
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
+"use server";
+
+import { cookies } from "next/headers";
+
+const BASE_URL = process.env.API_URL ?? process.env.NEXT_PUBLIC_BASE_URL;
+
+type Result = { error?: string };
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
 
 async function post(path: string, body: object) {
   const response = await fetch(`${BASE_URL}${path}`, {
@@ -9,27 +19,51 @@ async function post(path: string, body: object) {
   const data = await response.json().catch(() => null);
 
   if (!response.ok) {
-    throw new Error(
-      typeof data?.detail === "string" ? data.detail : "Something went wrong.",
-    );
+    return {
+      ok: false as const,
+      error:
+        typeof data?.detail === "string"
+          ? data.detail
+          : "Something went wrong.",
+    };
   }
-  return data;
+  return { ok: true as const, data };
 }
 
-export async function login(username: string, password: string) {
-  const data = await post("/auth/login", { username, password });
-  const secure = location.protocol === "https:" ? "; secure" : "";
-  document.cookie = `access_token=${data.access_token}; path=/; samesite=lax${secure}`;
+export async function login(
+  username: string,
+  password: string,
+): Promise<Result> {
+  const res = await post("/auth/login", { username, password });
+  if (!res.ok) return { error: res.error };
+
+  const accessToken = isRecord(res.data) ? res.data.access_token : undefined;
+  if (typeof accessToken !== "string" || accessToken.trim() === "") {
+    return { error: "The authentication service did not return an access token." };
+  }
+
+  const cookieStore = await cookies();
+  cookieStore.set("access_token", accessToken, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: 60 * 60,
+  });
+
+  return {};
 }
 
-export function signup(user: {
+export async function signup(user: {
   name: string;
   username: string;
   password: string;
-}) {
-  return post("/auth/signup", user);
+}): Promise<Result> {
+  const res = await post("/auth/signup", user);
+  return res.ok ? {} : { error: res.error };
 }
 
-export function logout() {
-  document.cookie = "access_token=; path=/; max-age=0";
+export async function logout() {
+  const cookieStore = await cookies();
+  cookieStore.delete("access_token");
 }

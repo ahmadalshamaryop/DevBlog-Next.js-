@@ -28,12 +28,20 @@ export default function LoginForm({
 
     const form = new FormData(e.currentTarget);
     try {
-      await login(String(form.get("username")), String(form.get("password")));
-      router.replace(/^\/(?![/\\])/.test(nextPath) ? nextPath : "/posts");
+      const result = await login(
+        String(form.get("username")),
+        String(form.get("password")),
+      );
+      if (result.error) {
+        setError(result.error);
+        return;
+      }
+
       router.refresh();
-      setLoading(false);
+      router.push("/posts");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to sign in.");
+    } finally {
       setLoading(false);
     }
   }

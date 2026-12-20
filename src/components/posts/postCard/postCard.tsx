@@ -1,6 +1,5 @@
 "use client";
 import Badge from "@/components/ui/badge/badge";
-import { formatDate } from "@/core/utils/utils";
 import "./postCard.css";
 import { useRouter } from "next/navigation";
 import Image from "next/image";

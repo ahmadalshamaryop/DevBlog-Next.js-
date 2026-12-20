@@ -3,7 +3,6 @@ import type {
   CategoriesResponse,
   PostCreate,
   PostsResponse,
-  UsersResponse,
 } from "@/core/types/types";
 import { getUsers } from "../users/users-apis.service";
 
@@ -14,13 +13,13 @@ export async function getPostsData(query: URLSearchParams) {
     fetch(`${BASE_URL}/posts?${query.toString()}`),
     fetch(`${BASE_URL}/categories`),
   ]);
-  const { users, error } = await getUsers();
+  const { users, error, status: usersStatus } = await getUsers();
 
   if (!postsResponse.ok) {
     throw new Error("Failed to fetch posts");
   }
 
-  if (error) {
+  if (error && usersStatus !== 403) {
     throw new Error("Failed to fetch users");
   }
 
@@ -33,7 +32,7 @@ export async function getPostsData(query: URLSearchParams) {
     categoriesResponse.json() as Promise<CategoriesResponse>,
   ]);
 
-  return { posts, users, categories };
+  return { posts, users: usersStatus === 403 ? undefined : users, categories };
 }
 
 export async function getPost(id: string): Promise<PostI> {

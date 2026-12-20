@@ -11,7 +11,8 @@ export const metadata: Metadata = {
 };
 
 export async function AboutPageContent() {
-  const { users, error } = await getUsers();
+  const { users, error, status } = await getUsers();
+  if (error && status !== 403) throw new Error(error);
 
   return (
     <div className="about-card">
@@ -19,8 +20,12 @@ export async function AboutPageContent() {
         devblog is a small blog where our team shares what we learn about CSS,
         React, TypeScript, testing and performance.
       </p>
-      <Team users={users} />
-      <AboutToggle users={users} />
+      {users && (
+        <>
+          <Team users={users} />
+          <AboutToggle users={users} />
+        </>
+      )}
     </div>
   );
 }

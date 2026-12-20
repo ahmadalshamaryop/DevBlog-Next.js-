@@ -3,8 +3,15 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import type { UserI } from "@/core/interfaces/user.interface";
+import { Role } from "@/core/enums/user.enm";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
+
+type RequestResult = {
+  data?: unknown;
+  error?: string;
+  status?: number;
+};
 
 async function request(path: string, method = "GET") {
   const token = (await cookies()).get("access_token")?.value;
@@ -16,21 +23,47 @@ async function request(path: string, method = "GET") {
       headers: { Authorization: `Bearer ${token}` },
     });
   } catch {
-    return { error: "Unable to reach the users service." };
+    return { error: "Unable to reach the users service." } satisfies RequestResult;
   }
 
   if (response.status === 401) redirect("/login?next=%2Fusers");
-  if (response.status === 403) redirect("/posts");
 
   const data = await response.json().catch(() => null);
-  if (!response.ok) return { error: data?.detail || "Something went wrong." };
+  if (!response.ok) {
+    return {
+      error:
+        isRecord(data) && typeof data.detail === "string"
+          ? data.detail
+          : "Something went wrong.",
+      status: response.status,
+    } satisfies RequestResult;
+  }
 
-  return { data };
+  return { data } satisfies RequestResult;
 }
 
-export async function getUsers(): Promise<{ users?: UserI[]; error?: string }> {
-  const { data, error } = await request("/users/");
-  return { users: data, error };
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+export async function getUsers(): Promise<{
+  users?: UserI[];
+  error?: string;
+  status?: number;
+}> {
+  const { data, error, status } = await request("/users/");
+  return {
+    users: Array.isArray(data) ? (data as UserI[]) : undefined,
+    error,
+    status,
+  };
+}
+
+export async function getCurrentUserRole(): Promise<Role | undefined> {
+  const { data, error } = await request("/users/me");
+  if (error || !isRecord(data)) return undefined;
+  if (data.role === Role.ADMIN || data.role === Role.USER) return data.role;
+  return undefined;
 }
 
 export async function approveUser(id: number) {
