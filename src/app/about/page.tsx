@@ -1,4 +1,3 @@
-import { getAuthors } from "@/core/apis/api";
 import "./about.css";
 import AboutToggle from "./aboutToggle/aboutToggle";
 import Team from "@/components/ui/team/team";
@@ -10,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AboutPage() {
-  const authors = await getAuthors();
+  const authors = [];
 
   return (
     <div className="about-card">
@@ -18,7 +17,7 @@ export default async function AboutPage() {
         devblog is a small blog where our team shares what we learn about CSS,
         React, TypeScript, testing and performance.
       </p>
-      <Team authors={authors} />
+      {/* <Team authors={authors} /> */}
       <AboutToggle />
     </div>
   );

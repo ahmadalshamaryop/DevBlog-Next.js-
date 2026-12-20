@@ -26,6 +26,13 @@ export function NavBar() {
           </Link>
 
           <Link
+            href="/users"
+            className={`nav-link ${pathname.startsWith("/users") ? "active" : ""}`}
+          >
+            Users
+          </Link>
+
+          <Link
             href="/about"
             className={`nav-link ${pathname === "/about" ? "active" : ""}`}
           >

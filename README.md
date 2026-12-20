@@ -20,6 +20,19 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## User administration
+
+The `/users` page uses the authenticated users API. The Next.js proxy forwards the
+HttpOnly `access_token` cookie as a Bearer token to these backend endpoints:
+
+- `GET /users/` returns a user array or an object containing a `users` array.
+- `POST /users/{id}/approve` approves a user.
+- `POST /users/{id}/reject` rejects a user.
+- `DELETE /users/{id}` deletes a user.
+
+The backend must authorize the admin role for all three endpoints; the proxy
+only attaches the token and is not an authorization boundary.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

@@ -1,7 +1,9 @@
+import { Role, UserStatus } from "../enums/user.enm";
+
 export interface UserI {
   id: number;
   name: string;
   username: string;
-  role: number;
-  status: number;
+  role: Role;
+  status: UserStatus;
 }

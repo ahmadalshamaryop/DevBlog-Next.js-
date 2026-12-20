@@ -59,8 +59,7 @@ export async function forwardAuthRequest(
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
-        cache: "no-store",
-      },
+       },
     );
   } catch {
     return NextResponse.json(
