@@ -44,6 +44,14 @@
   font-weight: 600;
 }
 
+button.nav-link {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
 @media (max-width: 639px) {
   .nav-inner {
     height: auto;

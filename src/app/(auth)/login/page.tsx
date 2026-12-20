@@ -1,37 +1,22 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import AuthForm from "@/components/auth/authForm";
+import LoginForm from "@/components/auth/loginForm";
 
 export const metadata: Metadata = {
   title: "Sign in - devblog",
   description: "Sign in to your devblog account.",
 };
 
-
-type LoginPageProps = {
-  searchParams: Promise<{
-    next?: string | string[];
-    registered?: string | string[];
-  }>;
+type Props = {
+  searchParams: Promise<{ next?: string; registered?: string }>;
 };
 
-async function LoginContent({ searchParams }: LoginPageProps) {
-  const params = await searchParams;
-  const nextPath = Array.isArray(params.next) ? params.next[0] : params.next;
-  const registered = Array.isArray(params.registered)
-    ? params.registered[0]
-    : params.registered;
-
-  return (
-    <AuthForm
-      mode="login"
-      nextPath={nextPath}
-      registered={registered === "1"}
-    />
-  );
+async function LoginContent({ searchParams }: Props) {
+  const { next, registered } = await searchParams;
+  return <LoginForm nextPath={next} registered={registered === "1"} />;
 }
 
-export default function LoginPage(props: LoginPageProps) {
+export default function LoginPage(props: Props) {
   return (
     <Suspense fallback={null}>
       <LoginContent {...props} />
