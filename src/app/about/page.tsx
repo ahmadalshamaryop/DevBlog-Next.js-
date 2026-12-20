@@ -1,15 +1,17 @@
+import { Suspense } from "react";
 import "./about.css";
 import AboutToggle from "./aboutToggle/aboutToggle";
 import Team from "@/components/ui/team/team";
 import { Metadata } from "next";
+import { getUsers } from "../users/users-apis.service";
 
 export const metadata: Metadata = {
   title: "about - devblog",
   description: "about page of devblog.",
 };
 
-export default async function AboutPage() {
-  const authors = [];
+export async function AboutPageContent() {
+  const { users, error } = await getUsers();
 
   return (
     <div className="about-card">
@@ -17,8 +19,16 @@ export default async function AboutPage() {
         devblog is a small blog where our team shares what we learn about CSS,
         React, TypeScript, testing and performance.
       </p>
-      {/* <Team authors={authors} /> */}
-      <AboutToggle />
+      <Team users={users} />
+      <AboutToggle users={users} />
     </div>
+  );
+}
+
+export default function AboutPage() {
+  return (
+    <Suspense fallback={null}>
+      <AboutPageContent />
+    </Suspense>
   );
 }

@@ -1,27 +1,21 @@
 "use client";
-
-import { useEffect, useState } from "react";
 import "./about-details.css";
-import { Author } from "@/core/utils/mock-data";
+import { UserI } from "@/core/interfaces/user.interface";
 
-export default function AboutDetails() {
-  const [authors, setAuthors] = useState<Author[]>([]);
-
-  useEffect(() => {
-    fetch("/api/authors")
-      .then((res) => res.json())
-      .then((data) => setAuthors(data));
-  }, []);
-
+export default function AboutDetails({
+  users,
+}: {
+  users: UserI[] | undefined;
+}) {
   return (
     <div className="about-details">
       <h2>Who writes here</h2>
       <ul className="about-authors">
-        {authors.map((author) => (
-          <li key={author.id} className="about-author">
+        {users!.map((user) => (
+          <li key={user.id} className="about-author">
             <div>
-              <p className="about-author-name">{author.name}</p>
-              <p className="about-author-role">{author.role}</p>
+              <p className="about-author-name">{user.name}</p>
+              <p className="about-author-role">{user.role}</p>
             </div>
           </li>
         ))}
