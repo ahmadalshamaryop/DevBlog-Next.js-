@@ -1,6 +1,5 @@
 import { PostI } from "@/core/interfaces/post.interface";
 import type {
-  AuthorsResponse,
   CategoriesResponse,
   PostCreate,
   PostsResponse,
@@ -9,32 +8,25 @@ import type {
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
 export async function getPostsData(query: URLSearchParams) {
-  const [postsResponse, authorsResponse, categoriesResponse] =
-    await Promise.all([
-      fetch(`${BASE_URL}/posts?${query.toString()}`),
-      fetch(`${BASE_URL}/authors`),
-      fetch(`${BASE_URL}/categories`),
-    ]);
+  const [postsResponse, categoriesResponse] = await Promise.all([
+    fetch(`${BASE_URL}/posts?${query.toString()}`),
+    fetch(`${BASE_URL}/categories`),
+  ]);
 
   if (!postsResponse.ok) {
     throw new Error("Failed to fetch posts");
-  }
-
-  if (!authorsResponse.ok) {
-    throw new Error("Failed to fetch authors");
   }
 
   if (!categoriesResponse.ok) {
     throw new Error("Failed to fetch categories");
   }
 
-  const [posts, authors, categories] = await Promise.all([
+  const [posts, categories] = await Promise.all([
     postsResponse.json() as Promise<PostsResponse>,
-    authorsResponse.json() as Promise<AuthorsResponse>,
     categoriesResponse.json() as Promise<CategoriesResponse>,
   ]);
 
-  return { posts, authors, categories };
+  return { posts, categories };
 }
 
 export async function getPost(id: string): Promise<PostI> {

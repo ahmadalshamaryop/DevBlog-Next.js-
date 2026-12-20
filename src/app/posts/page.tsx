@@ -6,7 +6,6 @@ import PostCard from "@/components/posts/postCard/postCard";
 import type { CategoriesResponse, PostsResponse } from "@/core/types/types";
 import { getPostsData } from "./posts-api.service";
 import { Metadata } from "next";
-import CreatePostDialog from "@/components/posts/createPost/createPostDialog";
 
 export const metadata: Metadata = {
   title: "posts - devblog",
@@ -42,7 +41,6 @@ async function PostsContent({ searchParams }: Props) {
 
   const data = await getPostsData(query);
 
-  const authors = data.authors;
   const categories: CategoriesResponse = data.categories;
   const postsData: PostsResponse = data.posts;
 
@@ -53,17 +51,14 @@ async function PostsContent({ searchParams }: Props) {
       <div className="posts-header">
         <h1 className="posts-title">Posts</h1>
 
-        <CreatePostDialog
+        {/* <CreatePostDialog
           authors={authors.authors}
           categories={categories.categories}
-        />
+        /> */}
       </div>
 
       <div className="posts-filters">
-        <PostFilters
-          categories={categories.categories}
-          authors={authors.authors}
-        />
+        <PostFilters categories={categories} />
       </div>
 
       {postsData.items.length === 0 ? (

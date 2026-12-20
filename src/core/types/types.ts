@@ -1,4 +1,4 @@
-import { AuthorI } from "../interfaces/author.interface";
+import { UserI } from "../interfaces/user.interface";
 import { CategoryI } from "../interfaces/category.interface";
 import { PostI } from "../interfaces/post.interface";
 
@@ -9,12 +9,10 @@ export type PostsResponse = {
   page_size: number;
 };
 
-export type CategoriesResponse = {
-  categories: CategoryI[];
-};
+export type CategoriesResponse = CategoryI[];
 
-export type AuthorsResponse = {
-  authors: AuthorI[];
+export type UsersResponse = {
+  users: UserI[];
 };
 
 export interface PostCreate {

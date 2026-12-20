@@ -14,35 +14,42 @@ export default function TextInput({
   label,
   error,
   helperText,
+  id,
   className = "",
   ...props
 }: TextInputProps) {
+  const inputId =
+    id ??
+    label?.toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-|-$/g, "");
+  const errorId = inputId ? `${inputId}-error` : undefined;
+  const helperId = inputId ? `${inputId}-helper` : undefined;
+
   return (
     <div className={`wrapper ${className}`}>
       {label && (
-        <label htmlFor={label} className={label}>
+        <label htmlFor={inputId} className="label">
           {label}
         </label>
       )}
 
       <input
         {...props}
-        id={label}
+        id={inputId}
         aria-invalid={!!error}
         aria-describedby={
-          error ? `${label}-error` : helperText ? `${label}-helper` : undefined
+          error ? errorId : helperText ? helperId : undefined
         }
         className={`input ${error ? "invalid" : ""}`}
       />
 
       {error && (
-        <span id={`${label}-error`} className={"error"}>
+        <span id={errorId} className={"error"}>
           {error}
         </span>
       )}
 
       {!error && helperText && (
-        <span id={`${label}-helper`} className={"helper"}>
+        <span id={helperId} className={"helper"}>
           {helperText}
         </span>
       )}

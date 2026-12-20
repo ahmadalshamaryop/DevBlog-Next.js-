@@ -45,12 +45,25 @@
 }
 
 @media (max-width: 639px) {
+  .nav-inner {
+    height: auto;
+    min-height: 64px;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-block: 8px;
+  }
+
   .nav-logo {
     font-size: 20px;
   }
 
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
   .nav-link {
-    padding: 8px 12px;
-    font-size: 14px;
+    padding: 6px 8px;
+    font-size: 13px;
   }
 }

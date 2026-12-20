@@ -4,15 +4,13 @@ import { useRouter, useSearchParams } from "next/navigation";
 import "./postFilters.css";
 import SearchInput from "@/components/ui/searchInput/searchInput";
 import Select from "@/components/ui/select/select";
-import { Category, Author } from "@/core/utils/mock-data";
 import { CategoryI } from "@/core/interfaces/category.interface";
 
 type Props = {
   categories: CategoryI[];
-  authors: Author[];
 };
 
-export default function PostFilters({ categories, authors }: Props) {
+export default function PostFilters({ categories }: Props) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -49,7 +47,7 @@ export default function PostFilters({ categories, authors }: Props) {
         />
       </div>
       <div className="post-filters-select">
-        <Select
+        {/* <Select
           label="Filter by author"
           placeholder="All authors"
           value={author}
@@ -58,7 +56,7 @@ export default function PostFilters({ categories, authors }: Props) {
             label: author.name,
           }))}
           onChange={(value) => updateUrl("author", value)}
-        />
+        /> */}
       </div>
       {(q || category || author) && (
         <button

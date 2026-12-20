@@ -9,7 +9,7 @@ import { PostI } from "@/core/interfaces/post.interface";
 export default function PostCard({ post }: { post: PostI }) {
   const router = useRouter();
 
-  const initials = post.author?.name
+  const initials = post.user?.name
     .split(" ")
     .map((name) => name[0])
     .slice(0, 2)
@@ -40,9 +40,8 @@ export default function PostCard({ post }: { post: PostI }) {
         <div className="posts-meta">
           <div className="posts-avatar">{initials}</div>
 
-          <span>{post.author?.name || "Unknown Author"}</span>
+          <span>{post.user?.name || "Unknown Author"}</span>
           <span className="posts-meta-separator">·</span>
-          {/* <span>{formatDate(post.)}</span> */}
         </div>
       </div>
     </div>

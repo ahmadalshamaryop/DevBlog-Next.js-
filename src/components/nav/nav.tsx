@@ -12,7 +12,7 @@ export function NavBar() {
   return (
     <header className="nav">
       <div className="nav-inner">
-        <Link href="/posts" className="nav-logo">
+        <Link href="/" className="nav-logo">
           dev<span>blog</span>
         </Link>
 
@@ -30,6 +30,18 @@ export function NavBar() {
             className={`nav-link ${pathname === "/about" ? "active" : ""}`}
           >
             About
+          </Link>
+          <Link
+            href="/login"
+            className={`nav-link ${pathname === "/login" ? "active" : ""}`}
+          >
+            Sign in
+          </Link>
+          <Link
+            href="/signup"
+            className={`nav-link ${pathname === "/signup" ? "active" : ""}`}
+          >
+            Sign up
           </Link>
         </ul>
       </div>

@@ -26,7 +26,7 @@ async function PostContent({ params }: Props) {
     notFound();
   }
 
-  const initials = post.author?.name
+  const initials = post.user?.name
     .split(" ")
     .map((name) => name[0])
     .slice(0, 2)
@@ -53,9 +53,8 @@ async function PostContent({ params }: Props) {
       <div className="posts-meta">
         <div className="posts-avatar">{initials}</div>
 
-        <span>{post.author?.name || "Unknown Author"}</span>
+        <span>{post.user?.name || "Unknown Author"}</span>
         <span className="posts-meta-separator">·</span>
-        {/* <span>{formatDate(post.createdAt)}</span> */}
       </div>
       <p className="post-body">{post.body}</p>
     </div>
